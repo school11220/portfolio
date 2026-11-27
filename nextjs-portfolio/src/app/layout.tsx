@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, JetBrains_Mono } from "next/font/google";
+import { siteUrl } from "@/lib/seo";
 import PortfolioChat from "@/components/PortfolioChat";
 import "./globals.css";
 
-const jetBrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-mono", display: "swap" });
-const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex", display: "swap" });
+const jetBrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: "400", variable: "--font-plex", display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: "Shivam",
-  description: "Full Stack Developer building performant, modern web applications.",
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",

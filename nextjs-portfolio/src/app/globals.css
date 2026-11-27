@@ -107,3 +107,19 @@ footer { display:flex; justify-content:space-between; gap:15px; padding:19px 0 0
 @keyframes architecture-flow { to { stroke-dashoffset:-24; } }
 @media(max-width:760px) { .architecture-backdrop{padding:8px}.architecture-modal{max-height:calc(100vh - 16px);padding:14px}.architecture-heading{display:block}.architecture-version{display:inline-block;margin-top:12px}.architecture-canvas{width:900px;max-width:none}.architecture-inspector{grid-template-columns:1fr;gap:9px}.architecture-caveat{display:block}.architecture-caveat p{margin-top:5px}.architecture-hint span{display:inline}.architecture-provenance{font-size:9px;gap:7px} }
 @media(prefers-reduced-motion:reduce) { .architecture-edge.is-active path{animation:none} }
+
+.case-study h1 { margin: 0; color: var(--white); font-size: clamp(26px, 5vw, 42px); overflow-wrap: anywhere; }
+.case-study p, .case-study dd { max-width: 72ch; font-family: var(--plex); }
+.case-study .case-intro { margin: 12px 0; }
+.case-study > .project-links { margin-bottom: 28px; }
+.case-study .section { border-top: 1px solid var(--line); }
+.case-study .section h2 { margin: 0 0 14px; }
+.case-study .section a { color: var(--green); overflow-wrap: anywhere; }
+.case-components { display: grid; gap: 10px; }
+.case-components dd { margin: 0; }
+.case-study :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor, .cursor-block, .availability i { animation: none; }
+}

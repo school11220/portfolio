@@ -1,7 +1,12 @@
+import Image from "next/image";
+import Link from "next/link";
 import { aboutParagraphs, personalInfo, projects, skills } from "@/lib/data";
-import BB84Demo from "@/components/BB84Demo";
-import ProjectVideoDemo from "@/components/ProjectVideoDemo";
+import ProjectDemo from "@/components/ProjectDemo";
+import { caseStudies } from "@/lib/caseStudies";
+import { pageMetadata, profileSchema, siteDescription, siteTitle } from "@/lib/seo";
 import ProjectArchitecture from "@/components/ProjectArchitecture";
+
+export const metadata = pageMetadata("/", siteTitle, siteDescription, "home");
 
 const deploymentRef = process.env.VERCEL_GIT_COMMIT_REF ?? "vercel-prod";
 const deploymentSha = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? process.env.VERCEL_DEPLOYMENT_ID?.slice(-7) ?? "local";
@@ -17,6 +22,7 @@ function SectionRule() {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema).replace(/</g, "\\u003c") }} />
       <div className="crt-overlay" aria-hidden="true" />
       <div className="terminal-window">
         <header className="terminal-bar">
@@ -57,16 +63,19 @@ export default function Home() {
           <section className="section" id="work">
             <Prompt>ls -la ~/projects <small># selected work</small></Prompt>
             <div className="section-kicker">&gt; selected work</div><h2>Things I built and shipped <span>{"// drwxr-xr-x"}</span></h2>
-            <div className="project-grid">{projects.map((project) => <article className="project-card" data-project-title={project.title} key={project.title}>
+            <div className="project-grid">{projects.map((project) => {
+              const study = caseStudies.find(study => study.title === project.title);
+              return <article className="project-card" data-project-title={project.title} key={project.title}>
               <div className="project-top"><h3>{project.title.toLowerCase().replaceAll(" ", "-")}<span>/</span></h3><div className="project-meta"><code>-rwxr-xr-x</code></div></div>
               <p>{project.description}</p><div className="tags">{project.techStack.map((tech) => <span key={tech}>{tech}</span>)}{project.tag ? <span className="amber-tag">{project.tag}</span> : <span className="amber-tag">open source</span>}</div>
-              <div className="project-links">{project.link && <a href={project.link} target="_blank" rel="noreferrer">-&gt; open live app</a>}{project.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">-&gt; {link.label.toLowerCase()}</a>)}{project.github && <a href={project.github} target="_blank" rel="noreferrer">-&gt; source</a>}{project.title === "BB84 Quantum Messenger" && <BB84Demo />}{project.title === "SecureVault" && <ProjectVideoDemo title="SECUREVAULT / VAULT + GENERATOR WALKTHROUGH" src="/videos/securevault.mp4" poster="/images/securevault-video-poster.png" />}{project.title === "UNIX System Utility Toolkit" && <ProjectVideoDemo title="UNIX TOOLKIT / FEATURE WALKTHROUGH" src="/videos/unix-toolkit.mp4" poster="/images/unix-toolkit-video-poster.png" />}<ProjectArchitecture projectTitle={project.title} /></div>
-            </article>)}</div>
+              <div className="project-links">{study && <Link href={study.path} prefetch={false} aria-label={`${project.title} case study`}>-&gt; case study</Link>}{project.link && <a href={project.link} target="_blank" rel="noreferrer">-&gt; open live app</a>}{project.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">-&gt; {link.label.toLowerCase()}</a>)}{project.github && <a href={project.github} target="_blank" rel="noreferrer">-&gt; source</a>}<ProjectDemo title={project.title} /><ProjectArchitecture projectTitle={project.title} /></div>
+            </article>;
+            })}</div>
           </section>
 
           <SectionRule />
           <section className="section" id="stack"><Prompt>cat stack.txt | sort -r</Prompt><div className="section-kicker">&gt; stack</div><h2>The tools I reach for <span>{"// always learning, always shipping"}</span></h2>
-            <div className="skills-panel toolbox-panel">{[...skills].sort((a, b) => b.name.localeCompare(a.name)).map((skill, index) => <div className="tool-item" key={skill.name}><span className="tool-index">[{String(index + 1).padStart(2, "0")}]</span><img src={skill.icon} alt="" /><span>{skill.name}</span><b>-&gt;</b></div>)}</div>
+            <div className="skills-panel toolbox-panel">{[...skills].sort((a, b) => b.name.localeCompare(a.name)).map((skill, index) => <div className="tool-item" key={skill.name}><span className="tool-index">[{String(index + 1).padStart(2, "0")}]</span><Image src={skill.icon} alt="" width={18} height={18} loading="lazy" unoptimized /><span>{skill.name}</span><b>-&gt;</b></div>)}</div>
           </section>
 
           <SectionRule />

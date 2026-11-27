@@ -1,3 +1,4 @@
+import { siteUrl } from "./seo";
 import { personalInfo, projects, skills } from './data';
 import { architectures, architectureKeyByProject, architectureReviews, architectureSources } from './architectureData';
 import evidence from './neo/evidence.json';
@@ -13,7 +14,7 @@ export type KnowledgeDocument = {
     terms: string;
     kind: 'profile' | 'overview' | 'component' | 'evidence';
 };
-const profile: KnowledgeDocument = { id: 'profile', title: 'Shivam — profile and contact', kind: 'profile', terms: 'profile skills stack resume cv contact hire email linkedin github developer', text: `Shivam is a full-stack developer based in India and available for select work. Listed skills: ${skills.map(s => s.name).join(', ')}. Public contact: ${personalInfo.email}. LinkedIn: ${personalInfo.linkedin}. GitHub: ${personalInfo.github}. Resume: ${personalInfo.resume}. These sources do not document GPA, degree, exact employment history, salary, phone number or start dates. The portfolio assistant Neo is separate from the desktop Python voice-assistant project.`, source: { id: 'profile', title: 'Portfolio profile', url: 'https://justshivamm.in/#about' } };
+const profile: KnowledgeDocument = { id: 'profile', title: 'Shivam — profile and contact', kind: 'profile', terms: 'profile skills stack resume cv contact hire email linkedin github developer', text: `Shivam is a full-stack developer based in India and available for select work. Listed skills: ${skills.map(s => s.name).join(', ')}. Public contact: ${personalInfo.email}. LinkedIn: ${personalInfo.linkedin}. GitHub: ${personalInfo.github}. Resume: ${personalInfo.resume}. These sources do not document GPA, degree, exact employment history, salary, phone number or start dates. The portfolio assistant Neo is separate from the desktop Python voice-assistant project.`, source: { id: 'profile', title: 'Portfolio profile', url: `${siteUrl}/#about` } };
 export const knowledge: KnowledgeDocument[] = [profile, ...projects.flatMap(project => {
         const key = architectureKeyByProject[project.title as keyof typeof architectureKeyByProject];
         const arch = architectures[key];
